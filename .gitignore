@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+panel_data/
+tests/.tmp/
+tests/.probe/
+dist/*.zip
+*.tmp
+*.log

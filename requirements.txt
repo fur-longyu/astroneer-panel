@@ -1,0 +1,4 @@
+# 无第三方 Python 依赖。
+# 需要一个 Python 3.10+ 解释器；面板使用标准库 http.server / socket / urllib。
+# Linux 运行官方 Windows 专用服务器需要 Wine 10.6+；Linux 原生控制面板本身不需要 Wine。
+# AstroBridge.exe 是旧版保留的 Windows 历史原型，不是当前联机流程的依赖。

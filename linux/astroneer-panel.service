@@ -1,0 +1,26 @@
+[Unit]
+Description=Astroneer Dedicated Server control panel (Linux/Wine)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=astroneer
+Group=astroneer
+WorkingDirectory=/opt/astroneer-panel
+EnvironmentFile=/etc/astroneer-panel.env
+Environment=PYTHONUNBUFFERED=1
+# The panel listens on loopback by default.  For remote access change the
+# bind address to 0.0.0.0 and set ASTRO_PANEL_PASSWORD in the env file.
+ExecStart=/usr/bin/python3 /opt/astroneer-panel/app.py --host 127.0.0.1 --port 8765 --data-dir /var/lib/astroneer-panel
+Restart=on-failure
+RestartSec=5
+# Let the panel receive SIGTERM and gracefully save/shutdown the game server.
+# Only after the timeout may systemd SIGKILL the remaining Wine processes.
+KillMode=mixed
+TimeoutStopSec=60
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

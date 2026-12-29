@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <title>ASTRO // CONTROL</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><polyline points="7 9 10 12 7 15"/><line x1="12" y1="15" x2="17" y2="15"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 16h20"/><path d="M4 16v-5a8 8 0 0 1 16 0v5"/><path d="M8 16v-3a4 4 0 0 1 8 0v3"/><path d="M2 20h20"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2c3 2.5 5 6 5 10l-2.8 3H9.8L7 12c0-4 2-7.5 5-10z"/><path d="M9.8 15 8 21l4-2 4 2-1.8-6"/><circle cx="12" cy="8" r="1.4"/></symbol>
+  </svg>
+
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-stars"></div>
+    <form id="login-form" class="login-card">
+      <div class="login-logo">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="url(#planet-login)"/><ellipse cx="32" cy="32" rx="29" ry="9" fill="none" stroke="#ffad66" stroke-width="2" transform="rotate(-22 32 32)"/><circle cx="52" cy="15" r="3" fill="#67e0ff"/><defs><radialGradient id="planet-login" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd8a0"/><stop offset=".45" stop-color="#ff9d4d"/><stop offset="1" stop-color="#773d20"/></radialGradient></defs></svg>
+      </div>
+      <span class="kicker">ASTRONEER MISSION CONTROL</span>
+      <h1>ASTRO <span>//</span> CONTROL</h1>
+      <p>请输入面板访问密码。此密码由启动面板时通过 <code>--password</code> 设置。</p>
+      <label class="field">
+        <span>访问密码</span>
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="输入密码" required>
+      </label>
+      <button id="login-button" class="btn btn-primary btn-block" type="submit">进入控制台</button>
+      <div id="login-error" class="form-error" role="alert"></div>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <div class="starfield" aria-hidden="true"></div>
+    <div id="sidebar-scrim" class="sidebar-scrim"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="18" fill="url(#planet-side)"/>
+            <ellipse cx="32" cy="32" rx="29" ry="9" fill="none" stroke="#ffad66" stroke-width="2" transform="rotate(-22 32 32)"/>
+            <circle cx="52" cy="15" r="3" fill="#67e0ff"/>
+            <defs><radialGradient id="planet-side" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd8a0"/><stop offset=".45" stop-color="#ff9d4d"/><stop offset="1" stop-color="#773d20"/></radialGradient></defs>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">ASTRO<span>//</span>CONTROL</div>
+          <div class="brand-sub">ASTRONEER 专用服务器</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item active" data-page="overview" type="button"><svg class="icon"><use href="#i-dashboard"/></svg><span>总览</span></button>
+        <button class="nav-item" data-page="players" type="button"><svg class="icon"><use href="#i-users"/></svg><span>玩家</span><span class="nav-badge" id="nav-player-count">0</span></button>
+        <button class="nav-item" data-page="saves" type="button"><svg class="icon"><use href="#i-save"/></svg><span>存档</span></button>
+        <button class="nav-item" data-page="config" type="button"><svg class="icon"><use href="#i-sliders"/></svg><span>配置</span></button>
+        <button class="nav-item" data-page="network" type="button"><svg class="icon"><use href="#i-globe"/></svg><span>IPv6 联机</span></button>
+        <button class="nav-item" data-page="logs" type="button"><svg class="icon"><use href="#i-terminal"/></svg><span>日志与 RCON</span></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-foot">
+        <div class="side-status">
+          <span class="dot" id="side-status-dot"></span>
+          <span id="side-status-text">未启动</span>
+        </div>
+        <div class="side-path" id="side-path">尚未配置服务器</div>
+        <button id="logout-btn" class="link-btn side-logout hidden" type="button">退出登录</button>
+        <div class="side-version" id="side-version">v1.1.0 · MISSION CONTROL</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-btn" class="icon-btn only-mobile" type="button" aria-label="打开导航"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="page-heading">
+          <div class="eyebrow" id="eyebrow">MISSION CONTROL</div>
+          <h1 id="page-title">总览</h1>
+        </div>
+        <div class="top-actions">
+          <div class="status-pill" id="top-status-pill"><span class="dot"></span><span id="top-status-text">未启动</span></div>
+          <button id="btn-save-game" class="btn btn-quiet" type="button" disabled><svg class="icon"><use href="#i-save"/></svg><span>保存</span></button>
+          <button id="btn-stop" class="btn btn-ghost" type="button" disabled><svg class="icon"><use href="#i-stop"/></svg><span>停止</span></button>
+          <button id="btn-start" class="btn btn-primary" type="button"><svg class="icon"><use href="#i-play"/></svg><span>启动</span></button>
+        </div>
+      </header>
+
+      <div id="toasts" class="toasts" aria-live="polite"></div>
+
+      <main class="content">
+        <!-- OVERVIEW -->
+        <section id="page-overview" class="page active">
+          <div id="warning-list" class="warning-list"></div>
+
+          <div class="overview-top">
+            <section class="card hero-card">
+              <div class="hero-planet" aria-hidden="true">
+                <div class="planet-glow"></div>
+                <div class="planet-sphere"></div>
+                <div class="planet-ring"></div>
+                <div class="planet-moon"></div>
+              </div>
+              <div class="hero-content">
+                <div class="hero-tag"><span class="kicker">DEDICATED SERVER</span><span id="hero-phase" class="phase-tag">OFFLINE</span></div>
+                <h2 id="hero-title">准备起飞。</h2>
+                <p id="hero-subtitle" class="hero-subtitle">服务器尚未启动。完成下方检查清单后，点击启动。</p>
+                <div class="join-box">
+                  <div class="join-copy">
+                    <span class="label">游戏内连接地址</span>
+                    <code id="hero-join">—</code>
+                  </div>
+                  <button id="hero-copy-btn" class="icon-btn" type="button" aria-label="复制连接地址"><svg class="icon"><use href="#i-copy"/></svg></button>
+                </div>
+                <div class="hero-actions">
+                  <button id="hero-start-btn" class="btn btn-primary" type="button"><svg class="icon"><use href="#i-play"/></svg>启动服务器</button>
+                  <button id="hero-save-btn" class="btn btn-ghost" type="button" disabled><svg class="icon"><use href="#i-save"/></svg>立即保存</button>
+                  <button id="hero-stop-btn" class="btn btn-danger-ghost" type="button" disabled><svg class="icon"><use href="#i-stop"/></svg>停止</button>
+                </div>
+              </div>
+            </section>
+
+            <div class="metric-grid">
+              <article class="metric-card">
+                <div class="metric-icon cyan"><svg class="icon"><use href="#i-users"/></svg></div>
+                <span class="metric-label">在线玩家</span>
+                <div class="metric-value"><span id="metric-players">0</span><small id="metric-players-max">/ 8</small></div>
+                <span class="metric-note" id="metric-players-note">RCON 尚未连接</span>
+              </article>
+              <article class="metric-card">
+                <div class="metric-icon orange"><svg class="icon"><use href="#i-clock"/></svg></div>
+                <span class="metric-label">运行时间</span>
+                <div class="metric-value"><span id="metric-uptime">—</span></div>
+                <span class="metric-note" id="metric-uptime-note">服务器未启动</span>
+              </article>
+              <article class="metric-card">
+                <div class="metric-icon green"><svg class="icon"><use href="#i-cpu"/></svg></div>
+                <span class="metric-label">服务器帧率</span>
+                <div class="metric-value"><span id="metric-fps">—</span></div>
+                <span class="metric-note" id="metric-fps-note">等待 RCON 数据</span>
+              </article>
+              <article class="metric-card">
+                <div class="metric-icon violet"><svg class="icon"><use href="#i-save"/></svg></div>
+                <span class="metric-label">活动存档</span>
+                <div class="metric-value metric-value--small"><span id="metric-save">—</span></div>
+                <span class="metric-note" id="metric-save-note">未读取到存档名</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <section class="card checklist-card">
+              <div class="card-head">
+                <div>
+                  <span class="kicker">PRE-FLIGHT</span>
+                  <h3>起飞检查清单</h3>
+                </div>
+                <span class="progress-label" id="onboarding-progress">0 / 6</span>
+              </div>
+              <div id="onboarding-list" class="checklist"></div>
+            </section>
+
+            <section class="card online-mini-card">
+              <div class="card-head">
+                <div>
+                  <span class="kicker">CREW</span>
+                  <h3>在线玩家</h3>
+                </div>
+                <button class="link-btn" data-page="players" type="button">全部玩家 <svg class="icon icon-sm"><use href="#i-chevron"/></svg></button>
+              </div>
+              <div id="online-mini-list" class="online-mini-list"></div>
+            </section>
+
+            <section class="card network-mini-card">
+              <div class="card-head">
+                <div>
+                  <span class="kicker">LINK</span>
+                  <h3>联机链路</h3>
+                </div>
+                <button class="link-btn" data-page="network" type="button">联机设置 <svg class="icon icon-sm"><use href="#i-chevron"/></svg></button>
+              </div>
+              <div class="netmini-grid">
+                <div><span class="meta-label">模式</span><span id="netmini-mode" class="meta-value">—</span></div>
+                <div><span class="meta-label">IPv6 域名（可选）</span><span id="netmini-domain" class="meta-value">—</span></div>
+                <div><span class="meta-label">服务器 IPv6</span><span id="netmini-ipv6" class="meta-value">—</span></div>
+                <div><span class="meta-label">PublicIP</span><span id="netmini-publicip" class="meta-value">—</span></div>
+              </div>
+              <div id="netmini-note" class="netmini-note">PublicIP 为服务器公网 IPv4；支持 IPv6 的客户端会直接使用服务器的 IPv6 端点，无需 AstroBridge。</div>
+            </section>
+
+            <section class="card log-mini-card">
+              <div class="card-head">
+                <div>
+                  <span class="kicker">EVENT STREAM</span>
+                  <h3>最近事件</h3>
+                </div>
+                <button class="link-btn" data-page="logs" type="button">完整日志 <svg class="icon icon-sm"><use href="#i-chevron"/></svg></button>
+              </div>
+              <div id="log-mini-list" class="log-mini-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- PLAYERS -->
+        <section id="page-players" class="page">
+          <div class="page-toolbar">
+            <div>
+              <span class="kicker">CREW MANIFEST</span>
+              <h2>玩家管理</h2>
+              <p class="page-desc">通过 RCON 实时读取玩家列表，可踢出玩家或调整权限。RCON 同时只允许一个连接，面板会自动复用。</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="players-refresh-btn" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button>
+            </div>
+          </div>
+
+          <section class="card table-card">
+            <div class="card-head">
+              <div class="card-title-row">
+                <h3>玩家列表</h3>
+                <span class="count-badge" id="players-count-label">0 / 0 在线</span>
+              </div>
+              <div class="whitelist-control">
+                <span class="whitelist-label">白名单 <span id="whitelist-state" class="badge badge-muted">未启用</span></span>
+                <button id="whitelist-toggle-btn" class="btn btn-sm btn-ghost" type="button" disabled>切换</button>
+              </div>
+            </div>
+            <div id="players-note" class="info-line"></div>
+            <div class="table-wrap">
+              <table class="data-table players-table">
+                <thead><tr><th>状态</th><th>玩家</th><th>权限</th><th>GUID</th><th class="right">操作</th></tr></thead>
+                <tbody id="players-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- SAVES -->
+        <section id="page-saves" class="page">
+          <div class="page-toolbar">
+            <div>
+              <span class="kicker">WORLD ARCHIVE</span>
+              <h2>存档管理</h2>
+              <p class="page-desc">上传、下载、备份 .savegame；服务器运行时可通过 RCON 切换活动存档。</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="saves-refresh-btn" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-refresh"/></svg>刷新</button>
+              <button id="saves-save-now-btn" class="btn btn-primary" type="button" disabled><svg class="icon"><use href="#i-save"/></svg>立即保存</button>
+            </div>
+          </div>
+
+          <div class="saves-layout">
+            <div class="saves-main">
+              <section class="card active-save-card">
+                <div class="active-save-icon"><svg class="icon"><use href="#i-save"/></svg></div>
+                <div class="active-save-copy">
+                  <span class="kicker">ACTIVE SAVE</span>
+                  <h3 id="saves-active-name">—</h3>
+                  <p id="saves-active-note">尚未读取到活动存档</p>
+                </div>
+                <div class="active-save-actions">
+                  <button id="saves-backup-btn" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-save"/></svg>备份全部</button>
+                  <button id="saves-upload-btn" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-upload"/></svg>上传存档</button>
+                  <input id="saves-upload-input" type="file" accept=".savegame" hidden>
+                </div>
+              </section>
+
+              <section class="card table-card">
+                <div class="card-head">
+                  <div class="card-title-row">
+                    <h3>本地存档文件</h3>
+                    <span class="count-badge" id="saves-count-label">0 个文件</span>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>存档</th><th>位置</th><th>大小</th><th>修改时间</th><th class="right">操作</th></tr></thead>
+                    <tbody id="saves-tbody"></tbody>
+                  </table>
+                </div>
+                <div id="saves-folder-list" class="folder-list"></div>
+              </section>
+            </div>
+
+            <aside class="saves-side">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <span class="kicker">BACKUPS</span>
+                    <h3>服务器备份</h3>
+                  </div>
+                </div>
+                <div id="saves-backups-list" class="backup-list"></div>
+              </section>
+              <section class="card tip-card">
+                <span class="kicker">HOW IT WORKS</span>
+                <h3>存档提示</h3>
+                <p>存档文件名通常类似 <code>SAVE_1$2026.01.01-12.00.00.savegame</code>。活动存档名是文件名中 <code>$</code> 之前的部分。</p>
+                <p>专用服务器不会凭空生成世界。如果没有可用存档，服务器可能在启动后很快退出。</p>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- CONFIG -->
+        <section id="page-config" class="page">
+          <div class="page-toolbar">
+            <div>
+              <span class="kicker">CONTROL DECK</span>
+              <h2>服务器配置</h2>
+              <p class="page-desc">写入 AstroServerSettings.ini 与 Engine.ini。服务器运行时配置会被覆盖，因此必须先停止服务器。</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="config-reload-btn" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-refresh"/></svg>重新载入</button>
+            </div>
+          </div>
+
+          <div id="config-locked-banner" class="banner banner-warning hidden"><svg class="icon"><use href="#i-alert"/></svg><span>服务器正在运行。请先停止服务器，再修改并保存配置。</span></div>
+          <div id="config-warnings" class="warning-list"></div>
+
+          <form id="config-form" autocomplete="off">
+            <section class="card form-card">
+              <div class="card-head">
+                <div><span class="kicker">INSTALLATION</span><h3>安装与存档路径</h3></div>
+                <button id="config-detect-btn" class="btn btn-sm btn-ghost" type="button"><svg class="icon"><use href="#i-refresh"/></svg>自动检测</button>
+              </div>
+              <div class="form-grid">
+                <label class="field span-2">
+                  <span>服务器目录</span>
+                  <input id="config-server-dir" type="text" spellcheck="false" placeholder="例如 E:\SteamLibrary\steamapps\common\ASTRONEER Dedicated Server">
+                  <small>必须包含 AstroServer.exe、AstroServerSettings.ini 与 Engine.ini。</small>
+                </label>
+                <label class="field span-2">
+                  <span>存档目录（游戏实际使用）</span>
+                  <input id="config-save-folder" type="text" readonly spellcheck="false" placeholder="<服务器目录>\Astro\Saved\SaveGames">
+                  <small>1.47.x 的 <code>-SAVEFOLDER</code> 不生效；游戏固定写入这里，存档页和备份都使用这个目录。</small>
+                </label>
+                <label class="field">
+                  <span>服务器名称</span>
+                  <input id="config-server-name" type="text" placeholder="xyang">
+                </label>
+                <label class="field">
+                  <span>游戏端口（Engine.ini）</span>
+                  <input id="config-game-port" type="number" min="1" max="65535" step="1" placeholder="8777">
+                </label>
+              </div>
+            </section>
+
+            <section class="card form-card">
+              <div class="card-head"><div><span class="kicker">ASTRONEER</span><h3>服务器基础设置</h3></div></div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>进服密码</span>
+                  <input id="cfg-astro-ServerPassword" data-astro="ServerPassword" type="text" autocomplete="off" placeholder="留空表示无密码">
+                </label>
+                <label class="field">
+                  <span>最大玩家数</span>
+                  <input id="cfg-astro-MaximumPlayerCount" data-astro="MaximumPlayerCount" type="number" min="1" max="128" step="1" placeholder="8">
+                </label>
+                <label class="field">
+                  <span>服主 Steam 名称</span>
+                  <input id="cfg-astro-OwnerName" data-astro="OwnerName" type="text" placeholder="首次连接时认领 Owner">
+                </label>
+                <label class="field">
+                  <span>活动存档名</span>
+                  <input id="cfg-astro-ActiveSaveFileDescriptiveName" data-astro="ActiveSaveFileDescriptiveName" type="text" placeholder="SAVE_1">
+                </label>
+                <label class="check-field">
+                  <input id="cfg-astro-bLoadAutoSave" data-astro="bLoadAutoSave" type="checkbox">
+                  <span><strong>启动时自动读档</strong><small>关闭后服务器会忽略活动存档，通常保持开启。</small></span>
+                </label>
+                <label class="check-field">
+                  <input id="cfg-astro-DenyUnlistedPlayers" data-astro="DenyUnlistedPlayers" type="checkbox">
+                  <span><strong>仅允许白名单玩家</strong><small>比 RCON 白名单开关更早生效。</small></span>
+                </label>
+              </div>
+            </section>
+
+            <section class="card form-card">
+              <div class="card-head">
+                <div><span class="kicker">REMOTE CONSOLE</span><h3>RCON 远程管理</h3></div>
+                <button id="config-enable-rcon" class="btn btn-sm btn-ghost" type="button"><svg class="icon"><use href="#i-terminal"/></svg>填入推荐 RCON</button>
+              </div>
+              <p class="form-intro">RCON 使用本机 TCP，面板用它查看玩家、保存世界和执行命令。请设置强密码；不要在公网上直接暴露 RCON 端口。</p>
+              <div class="form-grid">
+                <label class="field">
+                  <span>ConsolePort</span>
+                  <input id="cfg-astro-ConsolePort" data-astro="ConsolePort" type="number" min="0" max="65535" step="1" placeholder="39001">
+                  <small>0 表示关闭 RCON。</small>
+                </label>
+                <label class="field">
+                  <span>ConsolePassword</span>
+                  <div class="input-with-button">
+                    <input id="cfg-astro-ConsolePassword" data-astro="ConsolePassword" type="password" autocomplete="new-password" placeholder="设置一个强密码">
+                    <button id="config-generate-password" class="btn btn-sm btn-ghost" type="button">随机生成</button>
+                  </div>
+                  <small>建议 20 位以上随机字符。</small>
+                </label>
+              </div>
+            </section>
+
+            <section class="card form-card">
+              <div class="card-head"><div><span class="kicker">NETWORK</span><h3>联机与 IPv6</h3></div></div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>联机模式</span>
+                  <select id="config-mode">
+                    <option value="direct">IPv6 原生（推荐，服务器公告公网 IPv4）</option>
+                  </select>
+                  <small>PublicIP 写入服务器公网 IPv4，同时启用 IPv6；支持 IPv6 的 Astroneer 客户端会使用服务器的 IPv6 端点，不需要转换客户端。</small>
+                </label>
+                <label class="field">
+                  <span>联机域名（可选）</span>
+                  <input id="config-domain" type="text" spellcheck="false" placeholder="play.example.com">
+                  <small>原生 IPv6 模式不依赖域名。填写后可用于 AAAA 记录检查和 DDNS。</small>
+                </label>
+                <label class="check-field span-2">
+                  <input id="config-ipv6" type="checkbox">
+                  <span><strong>在 Engine.ini 中启用 IPv6</strong><small>写入 <code>[SystemSettings] net.DisableIPv6=0</code>，服务器会监听 IPv6；不启用时仅提供 IPv4 连接。</small></span>
+                </label>
+              </div>
+            </section>
+
+            <details class="card form-card advanced-card">
+              <summary><span><span class="kicker">TUNING</span><strong>高级设置</strong></span><svg class="icon"><use href="#i-chevron"/></svg></summary>
+              <div class="form-grid advanced-grid">
+                <label class="field">
+                  <span>MaxServerFramerate</span>
+                  <input id="cfg-astro-MaxServerFramerate" data-astro="MaxServerFramerate" type="number" min="1" max="240" step="1" placeholder="30">
+                </label>
+                <label class="field">
+                  <span>MaxServerIdleFramerate</span>
+                  <input id="cfg-astro-MaxServerIdleFramerate" data-astro="MaxServerIdleFramerate" type="number" min="1" max="240" step="1" placeholder="3">
+                </label>
+                <label class="field">
+                  <span>AutoSaveGameInterval（秒）</span>
+                  <input id="cfg-astro-AutoSaveGameInterval" data-astro="AutoSaveGameInterval" type="number" min="30" max="86400" step="1" placeholder="900">
+                </label>
+                <label class="field">
+                  <span>BackupSaveGamesInterval（秒）</span>
+                  <input id="cfg-astro-BackupSaveGamesInterval" data-astro="BackupSaveGamesInterval" type="number" min="60" max="86400" step="1" placeholder="7200">
+                </label>
+                <label class="field">
+                  <span>PlayerActivityTimeout（秒）</span>
+                  <input id="cfg-astro-PlayerActivityTimeout" data-astro="PlayerActivityTimeout" type="number" min="0" max="86400" step="1" placeholder="0">
+                  <small>0 表示不因挂机踢出玩家。</small>
+                </label>
+                <label class="field">
+                  <span>HeartbeatInterval（秒）</span>
+                  <input id="cfg-astro-HeartbeatInterval" data-astro="HeartbeatInterval" type="number" min="1" max="600" step="1" placeholder="默认值">
+                </label>
+                <label class="check-field">
+                  <input id="cfg-astro-bWaitForPlayersBeforeShutdown" data-astro="bWaitForPlayersBeforeShutdown" type="checkbox">
+                  <span><strong>关闭前等待玩家离开</strong><small>bWaitForPlayersBeforeShutdown</small></span>
+                </label>
+                <label class="check-field">
+                  <input id="cfg-astro-bDisableServerTravel" data-astro="bDisableServerTravel" type="checkbox">
+                  <span><strong>禁止服务器传送</strong><small>bDisableServerTravel</small></span>
+                </label>
+                <label class="check-field">
+                  <input id="cfg-astro-VerbosePlayerProperties" data-astro="VerbosePlayerProperties" type="checkbox">
+                  <span><strong>详细记录玩家属性</strong><small>VerbosePlayerProperties；日志更多。</small></span>
+                </label>
+              </div>
+            </details>
+
+            <div class="config-actions">
+              <button id="config-save-btn" class="btn btn-primary btn-lg" type="submit"><svg class="icon"><use href="#i-save"/></svg>保存配置</button>
+              <button id="config-reset-btn" class="btn btn-ghost" type="button">撤销未保存修改</button>
+              <span class="config-path" id="config-paths"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- NETWORK -->
+        <section id="page-network" class="page">
+          <div class="page-toolbar">
+            <div>
+              <span class="kicker">IPV4 + IPV6 LINK</span>
+              <h2>IPv6 联机</h2>
+              <p class="page-desc">服务器公告公网 IPv4 并启用 IPv6。支持 IPv6 的 Astroneer 客户端可以直接使用服务器的 IPv6 端点，无需本地转换客户端。</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="network-refresh-btn" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-refresh"/></svg>重新检测</button>
+            </div>
+          </div>
+
+          <div class="connect-layout">
+            <section class="card mode-card">
+              <div class="card-head"><div><span class="kicker">CONNECTION MODE</span><h3>连接设置</h3></div></div>
+              <div class="mode-options">
+                <label class="mode-option">
+                  <input id="net-mode-direct" type="radio" name="net-mode" value="direct" checked>
+                  <span class="mode-body">
+                    <span class="mode-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
+                    <span class="mode-copy"><strong>IPv6 原生（推荐）</strong><small>服务器同时提供 IPv4 和 IPv6；支持 IPv6 的游戏客户端会自动使用 IPv6 连接。</small></span>
+                    <span class="recommend-tag">推荐</span>
+                  </span>
+                </label>
+              </div>
+              <div class="form-grid mode-form">
+                <label class="field span-2">
+                  <span>服务器公网 IPv4（PublicIP）</span>
+                  <input id="net-public-ipv4" type="text" spellcheck="false" placeholder="203.0.113.10" autocomplete="off">
+                  <small>专用服务器要求 PublicIP 是公网 IPv4（不能是 127.0.0.1 或内网地址）。留空会自动探测；探测失败时手动填写。</small>
+                </label>
+                <label class="field span-2">
+                  <span>联机域名（可选）</span>
+                  <div class="input-with-button">
+                    <input id="net-domain" type="text" spellcheck="false" placeholder="play.example.com">
+                    <button id="net-save-connection-btn" class="btn btn-primary" type="button">保存并写入 PublicIP</button>
+                  </div>
+                  <small>原生 IPv6 不依赖域名；填写后可用于检查 AAAA 记录和 DDNS。修改 PublicIP 需要先停止服务器。</small>
+                </label>
+              </div>
+              <div id="net-mode-note" class="mode-note"></div>
+              <div class="connection-facts">
+                <div class="fact"><span>游戏内连接地址</span><code id="net-join-address">—</code><button class="icon-btn icon-btn-sm copy-btn" data-copy-target="net-join-address" type="button" aria-label="复制"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+                <div class="fact"><span>PublicIP 应为</span><code id="net-expected-public">—</code></div>
+                <div class="fact"><span>当前 PublicIP</span><code id="net-actual-public">—</code></div>
+                <div class="fact"><span>服务器公告 URL</span><code id="net-server-url">—</code></div>
+              </div>
+            </section>
+
+          </div>
+
+          <div class="network-grid">
+            <section class="card checks-card">
+              <div class="card-head"><div><span class="kicker">DIAGNOSTICS</span><h3>链路检查</h3></div><span class="checked-at" id="network-checked-at">—</span></div>
+              <div id="network-checks" class="checks-list"></div>
+            </section>
+
+            <section class="card address-card">
+              <div class="card-head"><div><span class="kicker">IPV6 ADDRESSES</span><h3>地址与解析</h3></div></div>
+              <div class="kv-stack">
+                <div><span>本机 IPv6（推荐）</span><code id="net-local-ipv6">—</code></div>
+                <div><span>外网探测 IPv6</span><code id="net-external-ipv6">—</code></div>
+                <div><span>AAAA 记录（可选）</span><code id="net-aaaa-records">—</code></div>
+              </div>
+              <div id="net-local-list" class="ip-list"></div>
+              <div class="mini-note"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span>临时 IPv6 地址会变化。域名请使用稳定的公网 IPv6，或开启自动 DDNS。</span></div>
+            </section>
+          </div>
+
+          <div class="network-grid">
+            <section class="card ddns-card">
+              <div class="card-head"><div><span class="kicker">DYNAMIC DNS</span><h3>自动 DDNS</h3></div></div>
+              <div class="form-grid">
+                <label class="field">
+                  <span>服务商</span>
+                  <select id="ddns-provider">
+                    <option value="none">手动管理 DNS</option>
+                    <option value="duckdns">DuckDNS</option>
+                    <option value="cloudflare">Cloudflare</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>API Token</span>
+                  <input id="ddns-token" type="password" autocomplete="off" placeholder="留空保持已保存的 Token">
+                </label>
+                <label class="field" id="ddns-zone-wrap">
+                  <span>Cloudflare Zone 名称（可选）</span>
+                  <input id="ddns-zone" type="text" spellcheck="false" placeholder="example.com">
+                </label>
+                <label class="check-field">
+                  <input id="ddns-auto" type="checkbox">
+                  <span><strong>每 5 分钟自动同步 AAAA</strong><small>只在填写了域名并设置 Token 后生效。</small></span>
+                </label>
+              </div>
+              <div class="ddns-actions">
+                <button id="ddns-save-btn" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-save"/></svg>保存 DDNS 设置</button>
+                <button id="ddns-sync-btn" class="btn btn-primary" type="button"><svg class="icon"><use href="#i-refresh"/></svg>立即同步 AAAA</button>
+              </div>
+              <div id="ddns-status" class="ddns-status">尚未同步。</div>
+              <div class="mini-note"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span>Cloudflare 记录必须设为 DNS only（灰云），否则 UDP 游戏流量无法通过；面板创建/更新的 AAAA 记录会自动关闭代理。</span></div>
+            </section>
+
+            <section class="card direct-card" id="direct-client-card">
+              <div class="card-head"><div><span class="kicker">CLIENT EXTRA</span><h3>本机游戏客户端 IPv6（可选）</h3></div></div>
+              <p class="form-intro">原生 IPv6 服务器不需要桥接。这个工具只用于在同一台电脑上运行 Astroneer 客户端并希望显式开启 IPv6 的场景；服务器宿主可以忽略。</p>
+              <div class="client-config-state" id="direct-client-state">—</div>
+              <button id="direct-client-patch-btn" class="btn btn-ghost" type="button"><svg class="icon"><use href="#i-chevron"/></svg>为运行面板的电脑开启游戏 IPv6</button>
+              <a class="link-btn" href="/tools/enable-client-ipv6.bat" download>下载给其他玩家的启用脚本</a>
+            </section>
+          </div>
+
+          <section class="card guide-card">
+            <div class="card-head"><div><span class="kicker">PLAYBOOK</span><h3>从零开始联机</h3></div></div>
+            <div class="guide-grid">
+              <div><span class="guide-num">01</span><h4>服务器监听 IPv6</h4><p>在配置页打开 IPv6 开关，Engine.ini 写入 <code>net.DisableIPv6=0</code>，重启后 UDP 端口绑定到 <code>[::]</code>。</p></div>
+              <div><span class="guide-num">02</span><h4>服务器公告公网 IPv4</h4><p>在联机页填写服务器公网 IPv4 并保存；专用服务器要求 PublicIP 为公网 IPv4。联机域名是可选项，仅用于 AAAA 检查与 DDNS。</p></div>
+              <div id="guide-step-3"><span class="guide-num">03</span><h4>使用原生 IPv6</h4><p>无需运行 AstroBridge。支持 IPv6 的 Astroneer 客户端会通过服务器列表使用 IPv6 端点；只有 IPv4 时则使用服务器公网 IPv4。</p></div>
+              <div id="guide-step-4"><span class="guide-num">04</span><h4>游戏内加入</h4><p>在游戏中添加/选择服务器并点击“加入游戏”。如果加载后退回主菜单，请打开 <strong>合作 / CO-OP</strong> 标签，再点一次“加入游戏”。</p></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- LOGS -->
+        <section id="page-logs" class="page">
+          <div class="page-toolbar">
+            <div>
+              <span class="kicker">EVENT STREAM</span>
+              <h2>日志与 RCON</h2>
+              <p class="page-desc">查看面板、服务器输出和 RCON 事件；也可以直接向专用服务器发送 DS 命令。</p>
+            </div>
+            <div class="toolbar-actions">
+              <label class="inline-check"><input id="log-autoscroll" type="checkbox" checked> 自动滚动</label>
+            </div>
+          </div>
+
+          <div class="log-filters" id="log-filters">
+            <button class="filter-chip active" data-source="all" type="button">全部</button>
+            <button class="filter-chip" data-source="server" type="button">服务器</button>
+            <button class="filter-chip" data-source="panel" type="button">面板</button>
+            <button class="filter-chip" data-source="rcon" type="button">RCON</button>
+            <button class="filter-chip" data-source="ddns" type="button">DDNS</button>
+          </div>
+
+          <section class="terminal-card">
+            <div class="terminal-head">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span>astro@control: ~/server.log</span>
+              <button id="log-clear-btn" class="terminal-clear" type="button">清空本地视图</button>
+            </div>
+            <div id="log-terminal" class="terminal-body"></div>
+          </section>
+
+          <section class="card rcon-console-card">
+            <div class="card-head"><div><span class="kicker">REMOTE CONSOLE</span><h3>发送 RCON 命令</h3></div></div>
+            <div class="command-row">
+              <span class="prompt">&gt;</span>
+              <input id="rcon-command" type="text" autocomplete="off" spellcheck="false" placeholder="例如：DSServerStatistics、DSListPlayers、DSSaveGame">
+              <button id="rcon-send-btn" class="btn btn-primary" type="button"><svg class="icon"><use href="#i-terminal"/></svg>发送</button>
+            </div>
+            <div id="rcon-result" class="rcon-result">面板会自动为命令加上 DS 前缀。服务器只允许一个 RCON 连接，面板会串行发送。</div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">确认操作</h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
