@@ -104,7 +104,7 @@ Linux 版本通过 Wine 启动官方 Windows 服务端。面板的 `/proc` 检�
 ```ini
 [/Script/Astro.AstroServerSettings]
 ServerName=xyang
-PublicIP=203.0.113.10        ; 必须是真实公网 IPv4
+PublicIP=203.0.113.10        ; 必须是真实公网 IPv4或者是radmin的联机地址
 ConsolePort=39001
 ConsolePassword=...
 ```
